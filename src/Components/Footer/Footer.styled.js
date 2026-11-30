@@ -29,7 +29,6 @@ export const FooterStyled = styled.footer`
     font-size: 13px;
   }
 
-
   h3 {
     margin: 0 0 10px;
     font-size: 16px;

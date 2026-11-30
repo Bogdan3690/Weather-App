@@ -1,5 +1,6 @@
 import styled from 'styled-components';
 
+
 export const HeaderStyled = styled.header`
   width: 100%;
   background-color: #fff;
@@ -21,8 +22,6 @@ export const HeaderStyled = styled.header`
            .nav-list li{
       color: #000000;
     }
-
-
 
 
   @media (min-width: 1200px) {

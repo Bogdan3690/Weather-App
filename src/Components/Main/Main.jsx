@@ -1,7 +1,22 @@
-// import { fetchWeather } from './servises/service'
+import { fetchWeather } from '../../servises/service';
 import { MainStyled } from './Main.styled';
+import { useState } from "react";
+import {SearchForm} from "../SearchForm/SearchForm";
 
 export const Main = () => {
+
+  const [searchQuary, setSearchQuary] = useState("")
+  const [isLoading, setIsLoading] = useState(false);
+  const [error, setError] = useState(null);
+  const [weather, setWeather] = useState([])
+
+  const handleSubmit = async (query) => {
+    setSearchQuary(query)
+    console.log(searchQuary)
+    const data = await fetchWeather(searchQuary)
+    console.log(data)
+    setWeather([...data])
+  }
   return (
     <MainStyled>
       <section className="hero">
@@ -14,17 +29,21 @@ export const Main = () => {
           </p>
           <p>Date</p>
           </div>
-          <form action="">
-          <input type="text" />
-          <button>Search</button>
-          </form>
+          <SearchForm onSubmit={handleSubmit} />
         </div>
       </section>
       <section>
         <ul>
-            <li></li>
-            <li></li>
-            <li></li>
+
+          
+        {/* {images.length > 0 && <ImageGallery images={images} />} */}
+
+        
+          {weather.map((city) => {
+            return (<li>
+              {city.name}
+            </li>)
+          })}
         </ul>
       </section>
     </MainStyled>

@@ -1,4 +1,5 @@
 import { FooterStyled } from './Footer.styled';
+import instagram from "../../images/ig.png";
 
 export const Footer = () => {
     return(
@@ -12,8 +13,8 @@ export const Footer = () => {
                 <div>
                     <h3 className='text'>Contact us</h3>
                     <ul>
-                        <li><a href=""><img src="../../images/ig.png" alt="" /></a></li>
-                        <li><a href=""><img src="../../images/face.png" alt="" /></a></li>
+                        <li><a href=""><img src={instagram} alt="instagram" /></a></li>
+                        <li><a href=""><img src="../../images/face.png" alt="facebook" /></a></li>
                         <li><a href=""><img src="../../images/whatsapp.png" alt="" /></a></li>
                     </ul>
                 </div>

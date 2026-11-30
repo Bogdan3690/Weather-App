@@ -25,7 +25,7 @@ export const MainStyled = styled.main`
     margin: 0 0 20px;
   }
 
-  .hero-info {
+.hero-info {
     display: flex;
     flex-direction: column;
     align-items: center;
@@ -35,9 +35,9 @@ export const MainStyled = styled.main`
 
   .hero-info p {
     margin: 0;
-  }
+  } 
 
-  .search-form {
+ .search-form {
     display: flex;
     flex-direction: column;
     gap: 10px;
@@ -61,11 +61,10 @@ export const MainStyled = styled.main`
     color: #fff;
     font-weight: 600;
     cursor: pointer;
-  }
+  } 
 
-  /* Weather cards */
 
-  .weather-section {
+   .weather-section {
     padding: 32px 0;
   }
 
@@ -84,7 +83,8 @@ export const MainStyled = styled.main`
     border-radius: 10px;
     background: #f5eee8;
     box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
-  }
+  } 
+
 
   @media (min-width: 768px) {
     .container {
@@ -139,4 +139,4 @@ export const MainStyled = styled.main`
       gap: 24px;
     }
   }
-`;
+`; 
