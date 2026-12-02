@@ -1,0 +1,1 @@
+//show detail info about weather

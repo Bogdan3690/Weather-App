@@ -15,7 +15,7 @@ export const Header = () => {
                 </div>
                 <ul className='nav-list'>
                     <li className='nav-item'><a href="">Who we are</a></li>
-                    <li className='nav-item'><a href="">Contacts</a></li>
+                    <li className='nav-item'><a href="../Footer">Contacts</a></li>
                     <li className='nav-item'><a href="">Menu</a></li>
                 </ul>
                 <div className="profile">
