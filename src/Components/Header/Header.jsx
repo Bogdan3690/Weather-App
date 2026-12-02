@@ -1,18 +1,26 @@
 import { HeaderStyled } from './Header.styled';
+import logo from "../../images/logo.png";
+import user from "../../images/user.png";
+import vector from "../../images/vector.png";
+
 
 export const Header = () => {
     return(
         <HeaderStyled>
             <div className="container">
-                <img src="../../images/logo.png" alt="" />
+                <img src={logo} alt="logo" />
+                <div className="menu">
+                    <p className="menu-text">Menu </p>
+                    <img className="menu-icon" src={vector} alt="vector" />
+                </div>
                 <ul className='nav-list'>
-                    <li><a href="">Who we are</a></li>
-                    <li><a href="">Contacts</a></li>
-                    <li><a href="">Menu</a></li>
+                    <li className='nav-item'><a href="">Who we are</a></li>
+                    <li className='nav-item'><a href="">Contacts</a></li>
+                    <li className='nav-item'><a href="">Menu</a></li>
                 </ul>
                 <div className="profile">
                 <button>Sing Up</button>
-                <img src="" alt="" />
+                <img src={user} alt="user" />
                 </div>
             </div>
         </HeaderStyled>

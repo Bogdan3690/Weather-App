@@ -1,13 +1,15 @@
 import styled from 'styled-components';
+import bg from "../../images/bg-image.jpg";
 
 export const MainStyled = styled.main`
-  width: 100%;
-  background-color: #5108006b;
+  background-image: url(${bg});
+  background-position: center;
+  background-size: cover;
+  background-repeat: no-repeat;
   color: #292929;
 
   .container {
     width: 100%;
-    padding: 0 16px;
     margin: 0 auto;
   }
 
@@ -31,6 +33,7 @@ export const MainStyled = styled.main`
     align-items: center;
     gap: 10px;
     font-size: 13px;
+    margin-bottom: 48px;
   }
 
   .hero-info p {

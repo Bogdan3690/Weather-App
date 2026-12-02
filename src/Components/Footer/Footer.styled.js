@@ -1,13 +1,11 @@
 import styled from 'styled-components';
 
 export const FooterStyled = styled.footer`
-  width: 100%;
   padding: 28px 0;
   background: #FFB36C;
   color: #fff;
 
   .container {
-    width: 100%;
     padding: 0 16px;
     margin: 0 auto;
     display: flex;
@@ -18,10 +16,9 @@ export const FooterStyled = styled.footer`
   }
 
   .container > img {
-    width: 100px;
-    height: 35px;
-    object-fit: contain;
-  }
+    width: 50px;
+height: 34px;
+}
 
   .text {
     color: #000000;
@@ -60,11 +57,27 @@ export const FooterStyled = styled.footer`
     }
   }
 
+  .container > img {
+    width: 58px;
+height: 40px;
+  }
+
+
   @media (min-width: 1200px) {
     padding: 40px 0;
 
     .container {
       max-width: 1200px;
+      display: flex;
+      justify-content: start;
+      align-items: center;
+      gap: 103px;
     }
+
+.container > img {
+  margin-left: 150px;
+  width: 90px;
+height: 62px;
+}
   }
 `;
