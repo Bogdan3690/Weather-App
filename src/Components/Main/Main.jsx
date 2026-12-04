@@ -9,30 +9,28 @@ export const Main = () => {
   const [isLoading, setIsLoading] = useState(false);
   const [error, setError] = useState(null);
   const [weather, setWeather] = useState([]);
+  const [isDetailsOpen, setIsDetailsOpen] = useState(false);
 
 
   useEffect(() => {
+
     const fetchWeatherList = async () => {
     setIsLoading(true);
+
       const promises = cities.map(async (city) => {
-        console.log(city)
         const data = await fetchWeather(city)
-        console.log(data)
         return data
       } )
-      console.log(promises)
-
-      
 
     try {
       const result = await Promise.allSettled(promises)
-      console.log(result)
       // filter result, if response, status "fulfilled", if ok made a [] with data(is value)
+      const fulfilled = result.filter((item) => item.status === "fulfilled").map((item) => item.value)
+
+
+      setWeather(fulfilled);
 
      //  then add to new massive to setWeather
-
-
-
     } catch (err) {
       setError(err.message);
       console.log(err)
@@ -50,7 +48,6 @@ export const Main = () => {
     // filter out duplicate cities and do return
     setCities((prevCities) => [...prevCities, query]);
   };
-
 
 
   return (
@@ -84,11 +81,26 @@ export const Main = () => {
         {error && <p>{error}</p>}
         <ul>
 
-                      //made a city card, in the card, show the name of the city, temperature, weather description, and an icon representing the weather condition.
-                      // in each card must be button "Details" and delete button, when click on the "Details" button, show detail info about weather, when click on the delete button, remove the city from the list.
-          {weather.length > 0 &&
+ //made a city card, in the card, show the name of the city, temperature, weather description, and an icon representing the weather condition.
+ // in each card must be button "Details" and delete button, when click on the "Details" button, show detail info about weather, when click on the delete button, remove the city from the list.
+         
+         {weather.length > 0 &&
             weather.map((city) => {
-              return <li key={city.id}>{city.name}</li>;
+              return (
+                <li key={city.id} className="city-card">
+                  <div className="city-info">
+                    <h2>{city.name}</h2>
+
+                    {isDetailsOpen && <Details city={city} />}
+                    <p>{city.main.temp}°C</p>
+                    <p>{city.weather[0].description}</p>
+                    <img
+                      src={deleteIcon}
+                      alt="Delete"
+                    />
+                  </div>
+                </li>
+              );
             })}
         </ul>
       </section>
