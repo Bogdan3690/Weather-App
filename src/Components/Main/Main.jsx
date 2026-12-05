@@ -2,46 +2,53 @@ import { fetchWeather } from "../../servises/service";
 import { MainStyled } from "./Main.styled";
 import { useState, useEffect } from "react";
 import { SearchForm } from "../SearchForm/SearchForm";
+import { Card } from "../Card/Card";
+import { Details } from "../Details/Details";
 
-export const Main = () => {
-  const [cities, setCities] = useState([]);
+export const Main = () =>
+  {const [cities, setCities] = useState(() => {
+  return JSON.parse(localStorage.getItem("cities")) || [];
+});
   const [searchQuary, setSearchQuary] = useState("");
   const [isLoading, setIsLoading] = useState(false);
   const [error, setError] = useState(null);
   const [weather, setWeather] = useState([]);
   const [isDetailsOpen, setIsDetailsOpen] = useState(false);
-
+  const [selectedCity, setSelectedCity] = useState(null);
 
   useEffect(() => {
-
     const fetchWeatherList = async () => {
-    setIsLoading(true);
+      setIsLoading(true);
 
       const promises = cities.map(async (city) => {
-        const data = await fetchWeather(city)
-        return data
-      } )
+        const data = await fetchWeather(city);
+        return data;
+      });
 
-    try {
-      const result = await Promise.allSettled(promises)
-      // filter result, if response, status "fulfilled", if ok made a [] with data(is value)
-      const fulfilled = result.filter((item) => item.status === "fulfilled").map((item) => item.value)
+      try {
+        const result = await Promise.allSettled(promises);
+        // filter result, if response, status "fulfilled", if ok made a [] with data(is value)
+        const fulfilled = result
+          .filter((item) => item.status === "fulfilled")
+          .map((item) => item.value);
 
+        setWeather(fulfilled);
 
-      setWeather(fulfilled);
+        //  then add to new massive to setWeather
+      } catch (err) {
+        setError(err.message);
+        console.log(err);
+      } finally {
+        setIsLoading(false);
+      }
+    };
 
-     //  then add to new massive to setWeather
-    } catch (err) {
-      setError(err.message);
-      console.log(err)
-    } finally {
-      setIsLoading(false);
-    }
-    }
-
-    fetchWeatherList()
+    fetchWeatherList();
   }, [cities]);
 
+  useEffect(() => {
+  localStorage.setItem("cities", JSON.stringify(cities));
+}, [cities]);
 
   const handleSubmit = async (query) => {
     console.log(query);
@@ -49,6 +56,33 @@ export const Main = () => {
     setCities((prevCities) => [...prevCities, query]);
   };
 
+  const showDetails = (data) => {
+    setSelectedCity(data);
+    setIsDetailsOpen(true);
+  };
+
+  const closeDetails = () => {
+    setIsDetailsOpen(false);
+    setSelectedCity(null);
+  };
+
+  const deleteCity = (cityName) => {
+    setCities((prevCities) => prevCities.filter((city) => city !== cityName));
+
+    if (selectedCity?.name === cityName) {
+      closeDetails();
+    }
+  };
+
+  const currentMonth = new Date().toLocaleDateString("en-US", {
+    month: "long",
+    year: "numeric",
+  });
+
+  const currentDay = new Date().toLocaleDateString("en-US", {
+    weekday: "long",
+    day: "numeric",
+  });
 
   return (
     <MainStyled>
@@ -60,45 +94,36 @@ export const Main = () => {
               Create your personal list of favorite cities and always be aware
               of the weather.
             </p>
-            <p>
-              {new Date().toLocaleDateString("en-US", {
-                month: "long",
-                year: "numeric",
-              })}
-            </p>
-            <p>
-              {new Date().toLocaleDateString("en-US", {
-                weekday: "long",
-                day: "numeric",
-              })}
-            </p>
+            <p>{currentMonth}</p>
+            <p>{currentDay}</p>
           </div>
           <SearchForm onSubmit={handleSubmit} />
         </div>
       </section>
+
       <section>
         {isLoading && <p>Loading...</p>}
         {error && <p>{error}</p>}
         <ul>
-
- //made a city card, in the card, show the name of the city, temperature, weather description, and an icon representing the weather condition.
- // in each card must be button "Details" and delete button, when click on the "Details" button, show detail info about weather, when click on the delete button, remove the city from the list.
-         
-         {weather.length > 0 &&
+          {weather.length > 0 &&
             weather.map((city) => {
-              return (
-                <li key={city.id} className="city-card">
-                  <div className="city-info">
-                    <h2>{city.name}</h2>
 
-                    {isDetailsOpen && <Details city={city} />}
-                    <p>{city.main.temp}°C</p>
-                    <p>{city.weather[0].description}</p>
-                    <img
-                      src={deleteIcon}
-                      alt="Delete"
-                    />
-                  </div>
+    if (!city) return null;
+
+              return (
+                <li key={city.id}>
+                  <Card
+                    city={city}
+                    showDetails={showDetails}
+                    deleteCity={deleteCity}
+                  />
+
+                  {isDetailsOpen && selectedCity?.id === city.id && (
+                      <Details
+                        city={selectedCity}
+                        closeDetails={closeDetails}
+                      />
+                    )}
                 </li>
               );
             })}
