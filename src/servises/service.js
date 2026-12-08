@@ -1,6 +1,7 @@
 import axios from "axios"
 
-const API_KEY = "8d8735d57fddc1da2080482002a9692c"
+
+const API_KEY = import.meta.env.VITE_API_KEY
 
 export const fetchWeather = (city) => {
 

@@ -5,8 +5,8 @@ import { SearchForm } from "../SearchForm/SearchForm";
 import { Card } from "../Card/Card";
 import { Details } from "../Details/Details";
 
-export const Main = () =>
-  {const [cities, setCities] = useState(() => {
+export const Main = () => {
+  const [cities, setCities] = useState(() => {
   return JSON.parse(localStorage.getItem("cities")) || [];
 });
   const [searchQuary, setSearchQuary] = useState("");
@@ -53,6 +53,7 @@ export const Main = () =>
   const handleSubmit = async (query) => {
     console.log(query);
     // filter out duplicate cities and do return
+    
     setCities((prevCities) => [...prevCities, query]);
   };
 

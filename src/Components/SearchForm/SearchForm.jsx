@@ -12,6 +12,7 @@ export const SearchForm = ({ onSubmit }) => {
   const handleSubmit = (e) => {
     e.preventDefault()
     onSubmit(query)
+    e.currentTarget.reset()
   }
 
 
