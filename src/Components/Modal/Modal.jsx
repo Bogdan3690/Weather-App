@@ -3,6 +3,7 @@ import { useId } from "react";
 import { createPortal } from "react-dom";
 import * as Yup from "yup";
 import { CloseBtn, ModalContent, Wrapper } from "./Modal.styled";
+import { useUser } from "../../context/userContext"
 
 
 const RegisterSchema = Yup.object().shape({
@@ -10,31 +11,27 @@ const RegisterSchema = Yup.object().shape({
     .min(2, "Too Short!")
     .max(10, "Too Long!")
     .required("Required"),
-  email: Yup.string().email("Invalid email").required("Required"),
-  message: Yup.string()
-    .min(2, "Too Short!")
-    .max(10, "Too Long!")
-    .required("Required"),
-  level: Yup.string().oneOf(["good", "bad"]),
+  email: Yup.string().email("Invalid email").required("Required")
 });
 
 const initialValues = {
   username: "",
-  email: "",
-  message: "",
-  level: "",
+  email: ""
 };
 
 export const Modal = ({ onClose }) => {
   const nameFieldId = useId();
   const emailFieldId = useId();
-  const messageFieldId = useId();
-  const levelFieldId = useId();
+    const {logIn} = useUser()
 
   const handleSubmit = (values, actions) => {
     actions.resetForm();
-  };
+    logIn(values.username)
+    console.log(values)
+    onClose()
+  }
 
+  
   const handleBgClick = (e) => {
     if (e.target === e.currentTarget){
         onClose();
@@ -65,28 +62,6 @@ export const Modal = ({ onClose }) => {
               <ErrorMessage
                 component="span"
                 name="email"
-              />
-            </div>
-
-            <div>
-              <label htmlFor={messageFieldId}>Message</label>
-              <Field as="textarea" name="message" id={messageFieldId} />
-              <ErrorMessage
-                component="span"
-                name="message"
-              />
-            </div>
-
-            <div>
-              <label htmlFor={levelFieldId}>Service level</label>
-              <Field as="select" name="level" id={levelFieldId}>
-                <option value=""></option>
-                <option value="good">good</option>
-                <option value="bad">bad</option>
-              </Field>
-              <ErrorMessage
-                component="span"
-                name="level"
               />
             </div>
 

@@ -4,6 +4,7 @@ import { Modal } from "../Modal/Modal";
 import logo from "../../images/logo.png";
 import user from "../../images/user.png";
 import vector from "../../images/vector.png";
+import { useUser } from '../../context/userContext';
 
 
 
@@ -11,6 +12,10 @@ import vector from "../../images/vector.png";
 export const Header = () => {
 
 const [isModalOpen, setIsModalOpen] = useState(false);
+
+const {isLoggedIn, logOut, logIn, username} = useUser()
+console.log(isLoggedIn)
+
 
 const openModal = () => {
     setIsModalOpen(true)
@@ -33,8 +38,9 @@ const closeModal = () => {
                     <li className='nav-item'><a href="">Menu</a></li>
                 </ul>
                 <div className="profile">
-                <button onClick={openModal}>Sing Up</button>
+                    {isLoggedIn ? <button onClick={logOut}>Log out</button> : <button onClick={openModal}>Sing Up</button>}
                 <img src={user} alt="user" />
+                {isLoggedIn && <span>{username}</span>}
                 </div>
             </div>
 
