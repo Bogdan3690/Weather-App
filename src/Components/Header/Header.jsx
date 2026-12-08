@@ -7,8 +7,6 @@ import vector from "../../images/vector.png";
 import { useUser } from '../../context/userContext';
 
 
-
-
 export const Header = () => {
 
 const [isModalOpen, setIsModalOpen] = useState(false);

@@ -1,9 +1,10 @@
 import deleteIcon from "../../images/delete.png"
+import { WeatherCard } from './Card.styled'
 
 
 export const Card = ({ city, showDetails, deleteCity }) => {
     return(
-        <div>
+        <WeatherCard>
             <h2>{city.name}</h2>
 
             <p>Description: {city.weather[0].description}</p>
@@ -15,6 +16,6 @@ export const Card = ({ city, showDetails, deleteCity }) => {
               </button>
 
             <img src={deleteIcon} alt="Delete" onClick={() => deleteCity(city.name)} />
-        </div>
+        </WeatherCard>
     )
 }

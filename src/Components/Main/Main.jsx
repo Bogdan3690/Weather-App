@@ -9,7 +9,7 @@ export const Main = () => {
   const [cities, setCities] = useState(() => {
   return JSON.parse(localStorage.getItem("cities")) || [];
 });
-  const [searchQuary, setSearchQuary] = useState("");
+  
   const [isLoading, setIsLoading] = useState(false);
   const [error, setError] = useState(null);
   const [weather, setWeather] = useState([]);
@@ -34,6 +34,12 @@ export const Main = () => {
 
         setWeather(fulfilled);
 
+        const rejected = result.some((item) => item.status === "rejected");
+
+if (rejected) {
+  setError("Some cities could not be loaded");
+}
+
         //  then add to new massive to setWeather
       } catch (err) {
         setError(err.message);
@@ -50,12 +56,19 @@ export const Main = () => {
   localStorage.setItem("cities", JSON.stringify(cities));
 }, [cities]);
 
-  const handleSubmit = async (query) => {
-    console.log(query);
-    // filter out duplicate cities and do return
+const handleSubmit = async (query) => {
+    if (!query.trim()) return;
     
-    setCities((prevCities) => [...prevCities, query]);
-  };
+  setCities((prevCities) => {
+    const duplicate = prevCities.some(
+      (city) => city.toLowerCase() === query.toLowerCase()
+    );
+
+    if (duplicate) return prevCities;
+
+    return [...prevCities, query];
+  });
+};
 
   const showDetails = (data) => {
     setSelectedCity(data);
