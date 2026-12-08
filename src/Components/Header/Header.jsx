@@ -1,10 +1,24 @@
 import { HeaderStyled } from './Header.styled';
+import { useState } from 'react';
+import { Modal } from "../Modal/Modal";
 import logo from "../../images/logo.png";
 import user from "../../images/user.png";
 import vector from "../../images/vector.png";
 
 
+
+
 export const Header = () => {
+
+const [isModalOpen, setIsModalOpen] = useState(false);
+
+const openModal = () => {
+    setIsModalOpen(true)
+}
+const closeModal = () => {
+    setIsModalOpen(false)
+}
+
     return(
         <HeaderStyled>
             <div className="container">
@@ -19,10 +33,12 @@ export const Header = () => {
                     <li className='nav-item'><a href="">Menu</a></li>
                 </ul>
                 <div className="profile">
-                <button>Sing Up</button>
+                <button onClick={openModal}>Sing Up</button>
                 <img src={user} alt="user" />
                 </div>
             </div>
+
+            {isModalOpen && <Modal onClose={closeModal} />}
         </HeaderStyled>
     )
 }
